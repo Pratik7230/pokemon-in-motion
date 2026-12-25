@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pokémon in Motion — Pikachu</title>
+    <meta name="description" content="Every Pokémon as an illustrated poster." />
+    <meta name="theme-color" content="#FFCC27" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+
+    <!-- First paint, before React and before any stylesheet arrives. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #FFCC27;
+      }
+      body {
+        background: radial-gradient(110% 125% at 12% 4%, #FFF39C 0%, #FFCC27 76%) fixed;
+      }
+    </style>
+
+    <!--
+      The font stylesheet loads without blocking the first paint. The gallery
+      waits for the title font itself, up to a limit, before its first reveal.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      id="gallery-fonts"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800;900&family=IBM+Plex+Mono:wght@600&display=swap"
+      fetchpriority="high"
+      media="print"
+      onload="this.media='all'; this.dataset.state='ready'"
+      onerror="this.dataset.state='failed'"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Pokémon in Motion needs JavaScript to draw the gallery.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
